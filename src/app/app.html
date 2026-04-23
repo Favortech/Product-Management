@@ -1,0 +1,24 @@
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<main class="shell">
+	<header>
+		<!-- <p class="badge">Codveda inventory</p>
+		<h1>Modern Product Management</h1> -->
+		@if (authStore.isAuthenticated()) {
+			<nav class="top-nav" aria-label="Primary">
+				<a routerLink="/categories" routerLinkActive="active">Categories</a>
+				<a routerLink="/products" routerLinkActive="active">Products</a>
+				<span class="nav-user">{{ authStore.user()?.name }}</span>
+				@if (authStore.isAdmin()) {
+					<span class="nav-badge admin">Admin</span>
+				}
+				<button type="button" class="nav-logout" (click)="authStore.logout()">Sign out</button>
+			</nav>
+		}
+	</header>
+
+	<router-outlet />
+</main>
+
+<app-toast-container />

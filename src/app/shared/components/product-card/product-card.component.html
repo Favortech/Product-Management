@@ -1,0 +1,18 @@
+<article class="product-card">
+  <img [src]="product().image" [alt]="product().title" loading="lazy" (error)="onImageError($event)" />
+  <div class="content">
+    <p class="category">{{ product().category }}</p>
+    <h3>{{ product().title }}</h3>
+    <p class="desc">{{ product().description }}</p>
+    <div class="meta">
+      <strong>{{ product().price | currency:'USD':'symbol':'1.2-2' }}</strong>
+      <span>Rating {{ product().rating.rate }}/5</span>
+    </div>
+  </div>
+  <footer>
+    <button type="button" class="ghost" (click)="edit.emit(product())">Edit</button>
+    <button type="button" class="danger" [disabled]="saving()" (click)="remove.emit(product().id)">
+      Delete
+    </button>
+  </footer>
+</article>

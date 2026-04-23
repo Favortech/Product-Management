@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700&display=swap');
+
+:root {
+	--bg: #f2f8fb;
+	--panel: rgba(255, 255, 255, 0.74);
+	--text-900: #0f172a;
+	--muted-text: #4b6470;
+	--line: rgba(19, 58, 74, 0.16);
+	--brand-600: #0f766e;
+	--brand-700: #115e59;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+	background:
+		linear-gradient(120deg, rgba(255, 250, 214, 0.6), rgba(220, 245, 255, 0.82) 55%, rgba(222, 249, 234, 0.76)),
+		repeating-linear-gradient(-45deg, rgba(7, 31, 45, 0.02) 0 2px, rgba(7, 31, 45, 0) 2px 12px);
+	color: var(--text-900);
+}
+
+h1,
+h2,
+h3 {
+	font-family: 'Syne', 'Space Grotesk', sans-serif;
+	letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}

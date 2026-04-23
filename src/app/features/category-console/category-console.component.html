@@ -1,0 +1,50 @@
+<section class="hero card">
+  <div>
+    <p class="eyebrow">Categories workspace</p>
+    <h1>Category Studio</h1>
+    <p class="summary">Shape your taxonomy and map product inventory in one focused place.</p>
+  </div>
+  <div class="hero-meta">
+    <div>
+      <span>Categories</span>
+      <strong>{{ categoryStore.categories().length }}</strong>
+    </div>
+    <div>
+      <span>Total products</span>
+      <strong>{{ store.productCount() }}</strong>
+    </div>
+  </div>
+</section>
+
+<section class="layout">
+  <article class="card">
+    <app-category-manager
+      [categories]="categoryStore.categories()"
+      [usageMap]="categoryUsageMap()"
+      (createCategory)="createCategory($event)"
+      (renameCategory)="renameCategory($event)"
+      (deleteCategory)="deleteCategory($event)"
+    />
+  </article>
+
+  <article class="card insights">
+    <h2>Category Insights</h2>
+    <p>Quick snapshot of how each category is mapped to your products.</p>
+
+    <div class="stats-grid">
+      @for (item of categoryStats(); track item.name) {
+        <section class="stat-card">
+          <h3>{{ item.name }}</h3>
+          <div>
+            <span>Products</span>
+            <strong>{{ item.totalProducts }}</strong>
+          </div>
+          <div>
+            <span>Average price</span>
+            <strong>${{ item.avgPrice.toFixed(2) }}</strong>
+          </div>
+        </section>
+      }
+    </div>
+  </article>
+</section>

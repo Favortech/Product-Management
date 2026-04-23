@@ -1,0 +1,30 @@
+.message {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-900);
+}
+
+button.danger {
+  background: #ef4444;
+  color: white;
+}

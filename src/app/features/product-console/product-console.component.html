@@ -1,0 +1,77 @@
+<section class="hero card">
+  <div>
+    <p class="eyebrow">Products workspace</p>
+    <h1>Product Catalog</h1>
+    <p class="summary">Create, edit, and retire products with a fast visual workflow.</p>
+  </div>
+  <div class="hero-meta">
+    <div>
+      <span>Products</span>
+      <strong>{{ store.productCount() }}</strong>
+    </div>
+    <div>
+      <span>Categories</span>
+      <strong>{{ categoryStore.categories().length }}</strong>
+    </div>
+  </div>
+</section>
+
+<section class="controls card">
+  <label class="search">
+    <span>Search catalog</span>
+    <input
+      type="text"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+      placeholder="Find by title, category, or description"
+    />
+  </label>
+
+  <button type="button" class="cta" (click)="startCreate()">
+    + New product
+  </button>
+</section>
+
+<section class="list-section card">
+  @if (store.loading()) {
+    <app-loading-spinner label="Loading product catalog..." />
+  } @else if (filteredProducts().length === 0) {
+    <p class="empty">No products found. Adjust your search or create a new product.</p>
+  } @else {
+    <div class="grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          [saving]="store.saving()"
+          (edit)="startEdit($event)"
+          (remove)="requestDelete($event)"
+        />
+      }
+    </div>
+  }
+</section>
+
+<app-modal
+  [open]="editorOpen()"
+  [title]="selectedProduct() ? 'Edit Product' : 'Create Product'"
+  (close)="closeEditor()"
+>
+  <app-product-form
+    [product]="selectedProduct()"
+    [saving]="store.saving()"
+    [categories]="categoryStore.categories()"
+    [submitLabel]="selectedProduct() ? 'Update Product' : 'Create Product'"
+    (save)="saveProduct($event)"
+    (cancel)="closeEditor()"
+  />
+</app-modal>
+
+<app-confirm-modal
+  [open]="deleteCandidate() !== null"
+  [title]="'Delete product'"
+  [message]="'Are you sure you want to delete ' + (deleteCandidate()?.title || 'this product') + '?'"
+  [confirmLabel]="'Delete'"
+  [saving]="store.saving()"
+  (cancel)="cancelDelete()"
+  (confirm)="confirmDelete()"
+/>

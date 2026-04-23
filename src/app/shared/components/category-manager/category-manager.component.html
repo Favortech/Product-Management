@@ -1,0 +1,47 @@
+<section class="category-manager">
+  <header>
+    <h3>Category Manager</h3>
+    <p>Create, rename, and remove categories used by products.</p>
+  </header>
+
+  <form class="create" (ngSubmit)="submitCreate()">
+    <input
+      type="text"
+      [ngModel]="draftCategory()"
+      (ngModelChange)="draftCategory.set($event)"
+      name="newCategory"
+      placeholder="Add category"
+    />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    @for (category of categories(); track category) {
+      <li>
+        @if (editingCategory() === category) {
+          <div class="rename-row">
+            <input
+              type="text"
+              [ngModel]="renameDraft()"
+              (ngModelChange)="renameDraft.set($event)"
+              [name]="'rename-' + category"
+            />
+            <button type="button" (click)="submitRename(category)">Save</button>
+            <button type="button" class="ghost" (click)="cancelRename()">Cancel</button>
+          </div>
+        } @else {
+          <div class="cat-row">
+            <div>
+              <strong>{{ category }}</strong>
+              <span>{{ usageCount(category) }} products</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="ghost" (click)="startRename(category)">Rename</button>
+              <button type="button" class="danger" (click)="deleteCategory.emit(category)">Delete</button>
+            </div>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</section>
