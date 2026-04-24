@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { Category, CategoryDto } from '../../domain/entities/category.entity';
 import { CategoryRepository } from '../../domain/repositories/category.repository';
 
-const API = '/categories';
+const API = 'https://onrender.com';
 
 @Injectable()
 export class HttpCategoryRepository implements CategoryRepository {
