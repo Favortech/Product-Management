@@ -29,7 +29,8 @@ export class AuthService {
     }
   }
 
-  private persist(response: AuthResponse): void {
+  private persist(response: AuthResponse | null): void {
+    if (!response?.token) { return; }
     sessionStorage.setItem(TOKEN_KEY, response.token);
     sessionStorage.setItem(USER_KEY, JSON.stringify(response.user));
   }

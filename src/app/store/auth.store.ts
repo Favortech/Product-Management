@@ -32,6 +32,7 @@ export class AuthStore {
     this._error.set(null);
     try {
       const res = await firstValueFrom<AuthResponse>(this.authService.login(dto));
+      if (!res?.token) { throw new Error('Invalid response from server.'); }
       this._user.set(res.user);
       await this.router.navigateByUrl('/products');
     } catch (err: unknown) {
@@ -46,6 +47,7 @@ export class AuthStore {
     this._error.set(null);
     try {
       const res = await firstValueFrom<AuthResponse>(this.authService.register(dto));
+      if (!res?.token) { throw new Error('Invalid response from server.'); }
       this._user.set(res.user);
       await this.router.navigateByUrl('/products');
     } catch (err: unknown) {
