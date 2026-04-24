@@ -5,8 +5,6 @@ import { ProductUseCases } from '../application/use-cases/product.use-cases';
 
 @Injectable({ providedIn: 'root' })
 export class ProductStore {
-  private readonly backendOrigin = 'http://localhost:3000';
-
   private readonly _products = signal<Product[]>([]);
   private readonly _loading = signal(false);
   private readonly _saving = signal(false);
@@ -34,9 +32,10 @@ export class ProductStore {
       return raw;
     }
 
-    // Strip absolute backend origin so the path is served via the dev proxy
-    if (raw.startsWith(this.backendOrigin)) {
-      return raw.slice(this.backendOrigin.length);
+    // Strip any absolute origin that shares the current hostname (handles dev proxy and production)
+    const sameHostPattern = new RegExp(`^https?://${window.location.hostname}(?::\\d+)?`);
+    if (sameHostPattern.test(raw)) {
+      return raw.replace(sameHostPattern, '') || '/';
     }
 
     if (/^https?:/i.test(raw)) {
