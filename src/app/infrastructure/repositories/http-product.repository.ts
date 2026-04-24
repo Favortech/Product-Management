@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { Product, ProductDto } from '../../domain/entities/product.entity';
 import { ProductRepository } from '../../domain/repositories/product.repository';
 
-const API = 'https://product-management-backend-1-nk7t.onrender.com';
+const API = 'https://onrender.com';
 
 @Injectable()
 export class HttpProductRepository implements ProductRepository {
